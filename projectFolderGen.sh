@@ -41,3 +41,32 @@ echo "Directories entered: "
 for dir in "${directories[@]}"; do 
 	echo "$dir"
 done
+
+files=() # empty array for files 
+
+echo "enter file name (type 'done' to finish)"
+
+while true
+do
+	read -p "File: " fileName
+
+	if [ "$fileName" == "done" ]
+	then
+		break
+	fi
+
+	files+=("${fileName}")
+done
+
+echo "files enterd: "
+
+for file in "${files[@]}"; do
+	echo "$file"
+done
+
+mkdir "$projectName"
+
+for dir in "${directories[@]}"; do 
+	mkdir -p "$projectName/$dir"
+done
+
