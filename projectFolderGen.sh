@@ -64,9 +64,21 @@ for file in "${files[@]}"; do
 	echo "$file"
 done
 
+# directory making
 mkdir "$projectName"
 
 for dir in "${directories[@]}"; do 
 	mkdir -p "$projectName/$dir"
 done
 
+
+### file making
+
+
+for file in "${files[@]}"; do
+
+	parentDir=$(dirname "$file")
+	mkdir -p "$projectName/$parentDir"
+	touch "$projectName/$file"
+
+done
