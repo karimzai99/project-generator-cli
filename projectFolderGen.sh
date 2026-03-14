@@ -64,21 +64,64 @@ for file in "${files[@]}"; do
 	echo "$file"
 done
 
-# directory making
-mkdir "$projectName"
 
-for dir in "${directories[@]}"; do 
-	mkdir -p "$projectName/$dir"
+# preview 
+echo "Project name: $projectName"
+
+echo "directories:"
+
+for dir in  "${directories[@]}"; do 
+	echo "- $dir"
 done
 
-
-### file making
-
+echo "files"
 
 for file in "${files[@]}"; do
-
-	parentDir=$(dirname "$file")
-	mkdir -p "$projectName/$parentDir"
-	touch "$projectName/$file"
-
+	echo "- $file"
 done
+
+# confirmation to create or terminate 
+
+read -p "Create this project? (y/n) " createChoice
+
+if [ "$createChoice" == 'y' ] || [ "$createChoice" == "Y" ] 
+then
+
+
+		# directory making
+		mkdir "$projectName"
+
+		for dir in "${directories[@]}"; do 
+			mkdir -p "$projectName/$dir"
+		done
+
+
+		### file making
+
+
+		for file in "${files[@]}"; do
+
+			parentDir=$(dirname "$file")
+			mkdir -p "$projectName/$parentDir"
+			touch "$projectName/$file"
+
+		done
+
+		#### git feature
+
+		read -p "Do you want to initialize a Git repository? (y/n): " gitChoice 
+
+		if [ "$gitChoice" == "y" ] || [ "$gitChoice" == "Y" ]
+		then
+			cd "$projectName"
+			git init
+
+		else 
+			echo "Git Initialization skipped."
+		fi
+
+	else 
+		echo "Project creation cancelled."
+		exit
+fi
+
